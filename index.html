@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climb to 11</title>
+    <style> 
+body { background: #0f1923; color: white; text-align: center; font-family: Arial;}
+#game { position: relative; width: 400px; height: 520px;margin: auto; background: #16222e; border: 2px solid #ff4655; overflow: hidden;}
+#player { position: absolute; width: 30px; height: 44px; background: #14b8a6; border-radius: 12px 12px 6px 6px; left: 185px; bottom: 0;}
+#player::before { content: ""; position: absolute; width: 18px; height: 18px; background: #f2c9a4; border-radius:50%; top: -20px; left: 6px; box-shadow: inset 0 6px 0 #1c1c1c;} 
+#player::after { content: ""; position: absolute; width: 16px; height: 7px; top: -14px; left: 7px; background: radial-gradient (circle at 3px 3px, white 1.2px , #141414 2.6px, transparent 3.2px), radial-gradient(circle at 13px 3px, white 1.2px, #141414 2.6px, transparent 3.2px);}
+.platform { position: absolute; height: 12px; background: #ff4655; border-radius: 6px;}      
+    </style>
+</head>
+<body>
+ <h1>Climb to 11</h1> <p> hello you are playing the game nice to see you here for the first and last time.</p>
+ <div id="game">
+    <div id="player"></div>
+    <div class="platform" style="left:30px; bottom:80px; width:130px;"></div>
+ <div class="platform" style="left:230px; bottom:160px; width:120px;"></div>
+ <div class="platform" style="left:40px; bottom:240px; width:110px;"></div>  
+    </div>      
+</body>
+</html>
