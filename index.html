@@ -15,10 +15,13 @@ body { background: #0f1923; color: white; text-align: center; font-family: Arial
 .mountain { position: absolute; bottom: 0; left: 40px; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-bottom: 260px solid #b8a88f; opacity: 0.5;} 
 .hair { position: absolute; width: 12px; height: 52px; background: #1c1c1c; border-radius: 12px; top: -18px; left: -6px;}
 .mouth { position: absolute; width: 6px; height: 3px; background: #b55242; border-radius: 3px; top: -8px; left: 12px;}     
+#msg { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #0f1923; padding: 8px; z-index: 10; }
     </style>
 </head>
 <body>
  <h1>Climb to 11</h1> <p> hello you are playing the game nice to see you here for the first and last time.</p>
+ <p id="msg">Falls: 0</p>
+ <p>Click the player to jump. use left and right arrows to move. First land, then click again. strong wind will push you.</p>
  <div id="game">
     <div class="cloud" style="left:30px; top:40px;"></div>
     <div class="cloud" style="left:260px; top:110px;"></div>
@@ -37,6 +40,8 @@ body { background: #0f1923; color: white; text-align: center; font-family: Arial
  <div class="platform" style="left:170px; bottom:880px; width:45px;"></div>
     </div><script>      
 let player = document.getElementById('player');
+let canJump =true;
+player.onclick = () => { if (canJump) { speed = 14; canJump = false; } };
 let y = 0; let speed = 0; let power = 0; let charging = false;
 
 let x = 185;
@@ -45,6 +50,16 @@ let tops = [80,160,240,320,400,480,560,640,720,800,880];
 let lefts = [30,230,40,240,50,250,60,260,70,270,170];
 let widths = [130,120,110,100,90,80,70,60,55,50,45];
 setInterval(() => { if (charging && power < 18) power = power + 0.4; speed = speed - 0.5; y = y + speed; if (y < 0) { y = 0; speed = 0; } tops.forEach((t, i) => { if (speed < 0 && y < t + 12 && y > t - 20 && x > lefts[i] - 30 && x < lefts[i] + widths[i]) { y = t + 12; speed = 0; } }); player.style.bottom = y + 'px';}, 20);
+setInterval(() => window.scrollTo(0, 900 - y), 100);
+setInterval(() => { if (speed == 0 && y == 0) canJump = true; tops.forEach((t, i) => { if (speed == 0 && y == t + 12 && x + 30 > lefts[i] && x < lefts[i] + widths[i]) canJump = true;}); }, 50);
+let falls = 0; let wasHigh = false;
+let taunts = ['wait you just fell down just like in your life hahahahaaa', 'dont be mad at me iam not the one who was playing', 'cool down you can get more hairloss then the expensive products wont works on you'];
+setInterval(() => { if (y > 300) wasHigh = true; if (wasHigh && y == 0) { falls = falls + 1; wasHigh = false; document.getElementById('msg').textContent = taunts[(falls - 1) % 3] + ' Falls: ' + falls; } }, 100);
+let middleShown = false; let winShown = false;
+setInterval(() => { if (!middleShown && y > 450) { middleShown = true; document.getElementById('msg').textContent = 'ohh you are in the mid of the game i think you can win the game'; } if (!winShown && y == 892) { winShown = true; document.getElementById('msg').textContent = 'congratulation for wining the game you won your life Falls:' + falls; }}, 100);
+let wind = 4;
+setInterval(() => { if (y > 450 && !winShown)  x = x + wind; if (x < 0) x = 0; if (x > 365) x = 365; player.style.left = x + 'px';}, 100);
+setInterval(() => { wind = -wind; }, 3000);
 </script>
 </body>
 </html>
